@@ -4,103 +4,169 @@
 <meta charset="utf-8">
 <title>Your Melody — Melody No. 445</title>
 <style>
-  html, body { margin: 0; padding: 0; width: 1024px; height: 1024px; }
-  body { background: #FBF7EC; }
-  svg { display: block; }
-  .title   { font-family: Georgia, 'Times New Roman', serif; font-size: 46px; font-weight: bold; letter-spacing: 12px; fill: #2B2118; }
-  .mno      { font-family: Georgia, 'Times New Roman', serif; font-size: 36px; fill: #2B2118; }
-  .mnum     { font-family: Georgia, 'Times New Roman', serif; font-size: 100px; font-weight: bold; fill: #9A7200; }
-  .subtitle { font-family: Georgia, serif; font-size: 23px; letter-spacing: 2px; fill: #6B5B3E; }
-  .staff    { stroke: #2B2118; stroke-width: 2.5; }
-  .clef     { font-family: 'Noto Music', 'DejaVu Sans', sans-serif; font-size: 175px; fill: #2B2118; }
-  .head     { fill: #241A12; }
-  .stem     { stroke: #241A12; stroke-width: 4.5; }
-  .beam     { fill: #241A12; }
-  .nname    { font-family: Georgia, serif; font-size: 28px; font-weight: bold; fill: #2B2118; }
-  .nbeat    { font-family: Georgia, serif; font-size: 21px; fill: #5A4A33; }
-  .foot     { font-family: Georgia, serif; font-size: 24px; fill: #4A3E2A; }
-  .foot2    { font-family: Georgia, serif; font-size: 22px; fill: #6B5B3E; }
+  /* Page is exactly the 1024x1024 frame the judges see. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body {
+    background: #FAF6EC;               /* warm ivory */
+    font-family: "DejaVu Serif", Georgia, serif;
+    color: #221D15;
+  }
+
+  /* Thin gold frame with a faint outer hairline. */
+  .frame {
+    position: absolute; inset: 18px;
+    border: 2px solid #C9A227;
+    outline: 1px solid #E3D6B3;
+    outline-offset: 5px;
+  }
+
+  .wrap { position: absolute; inset: 0; text-align: center; }
+
+  .eyebrow {
+    margin-top: 50px;
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 21px; font-weight: bold; letter-spacing: 9px;
+    color: #A67C00;
+  }
+  h1 {
+    margin-top: 14px;
+    font-size: 62px; font-weight: bold; letter-spacing: 12px;
+    color: #221D15;
+  }
+  .melody-no { margin-top: 8px; }
+  .melody-no .lbl {
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 30px; letter-spacing: 4px; color: #5A5344;
+  }
+  .melody-no .num {
+    font-size: 112px; line-height: 1; font-weight: bold;
+    letter-spacing: 4px; color: #A67C00;
+  }
+
+  /* White staff card: the melody is the single focal point. */
+  .card {
+    position: absolute; left: 64px; right: 64px; top: 322px; height: 500px;
+    background: #FFFFFF;
+    border: 1px solid #E3D9C2;
+    box-shadow: 0 3px 14px rgba(60, 45, 10, 0.10);
+  }
+  .card svg { display: block; }
+
+  .foot {
+    position: absolute; top: 838px; left: 0; right: 0;
+    font-family: "DejaVu Sans", sans-serif;
+  }
+  .foot .l1 { font-size: 25px; color: #221D15; }
+  .foot .l1 b { color: #A67C00; }
+  .foot .rule {
+    width: 120px; height: 2px; background: #C9A227;
+    margin: 14px auto 0;
+  }
+  .foot .l2 { margin-top: 12px; font-size: 21px; color: #6E675A; }
 </style>
 </head>
 <body>
-<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-  <!-- gold frame -->
-  <rect x="14" y="14" width="996" height="996" fill="none" stroke="#C9A227" stroke-width="3"/>
+<div class="frame"></div>
+<div class="wrap">
+  <div class="eyebrow">SYMPHONY &middot; PRELUDE PASS</div>
+  <h1>YOUR MELODY</h1>
+  <div class="melody-no">
+    <span class="lbl">Melody No.</span>
+    <span class="num">445</span>
+  </div>
 
-  <!-- header -->
-  <text class="title" x="512" y="108" text-anchor="middle">YOUR MELODY</text>
-  <text x="512" y="228" text-anchor="middle"><tspan class="mno">Melody No. </tspan><tspan class="mnum">445</tspan></text>
-  <line x1="372" y1="272" x2="652" y2="272" stroke="#C9A227" stroke-width="2"/>
-  <text class="subtitle" x="512" y="318" text-anchor="middle">Eight notes from the Prelude Pass</text>
+  <div class="card">
+    <!--
+      Staff (treble clef, 26px line gap, one step = 13px).
+      Lines bottom to top, E4 G4 B4 D5 F5, at y 224 198 172 146 120.
+      Notes, left to right: E4 224 | D5 146 | E4 224 | D5 146 |
+      G5 107 (space above the top line, no ledger line) |
+      D4 237 (space below the bottom line, no ledger line) | D4 237 |
+      A4 185 (second space up).
+      Quarters 1, 6, 7, 8: stems up, 88px, no flags.
+      Eighths 2-5: stems down to one shared beam, y 330-344.
+      Note heads rx 15 / ry 11, about one staff space tall.
+    -->
+    <svg width="896" height="500" viewBox="0 0 896 500" role="img"
+         aria-label="Treble staff showing Melody No. 445: E4, D5, E4, D5, G5, D4, D4, A4">
+      <!-- five staff lines, x 40 to 856 -->
+      <g stroke="#2A251F" stroke-width="2.5">
+        <line x1="40" y1="120" x2="856" y2="120"/>
+        <line x1="40" y1="146" x2="856" y2="146"/>
+        <line x1="40" y1="172" x2="856" y2="172"/>
+        <line x1="40" y1="198" x2="856" y2="198"/>
+        <line x1="40" y1="224" x2="856" y2="224"/>
+      </g>
+      <!-- opening barline, then the closing thin + thick pair -->
+      <line x1="40" y1="120" x2="40" y2="224" stroke="#2A251F" stroke-width="2.5"/>
+      <line x1="848" y1="120" x2="848" y2="224" stroke="#2A251F" stroke-width="2.5"/>
+      <rect x="854" y="120" width="6" height="104" fill="#2A251F"/>
 
-  <!-- staff: five lines, 26px apart, y 500..604 -->
-  <g class="staff">
-    <line x1="92" y1="500" x2="932" y2="500"/>
-    <line x1="92" y1="526" x2="932" y2="526"/>
-    <line x1="92" y1="552" x2="932" y2="552"/>
-    <line x1="92" y1="578" x2="932" y2="578"/>
-    <line x1="92" y1="604" x2="932" y2="604"/>
-  </g>
-  <!-- start + end barlines -->
-  <line x1="92" y1="500" x2="92" y2="604" stroke="#2B2118" stroke-width="3"/>
-  <line x1="926" y1="500" x2="926" y2="604" stroke="#2B2118" stroke-width="2.5"/>
-  <line x1="932" y1="500" x2="932" y2="604" stroke="#2B2118" stroke-width="6"/>
+      <!-- treble clef, spiral centred on the G line (y 198) -->
+      <text x="50" y="278" font-family="DejaVu Sans, sans-serif" font-size="204" fill="#221D15">&#x1D11E;</text>
 
-  <!-- treble clef, spiral centred on the G line (2nd line up, y=578) -->
-  <text class="clef" x="138" y="552" text-anchor="middle" dominant-baseline="central">&#x1D11E;</text>
+      <!-- note heads at x 185 274 363 452 541 630 719 808 -->
+      <g fill="#221D15">
+        <ellipse cx="185" cy="224" rx="15" ry="11" transform="rotate(-18 185 224)"/>
+        <ellipse cx="274" cy="146" rx="15" ry="11" transform="rotate(-18 274 146)"/>
+        <ellipse cx="363" cy="224" rx="15" ry="11" transform="rotate(-18 363 224)"/>
+        <ellipse cx="452" cy="146" rx="15" ry="11" transform="rotate(-18 452 146)"/>
+        <ellipse cx="541" cy="107" rx="15" ry="11" transform="rotate(-18 541 107)"/>
+        <ellipse cx="630" cy="237" rx="15" ry="11" transform="rotate(-18 630 237)"/>
+        <ellipse cx="719" cy="237" rx="15" ry="11" transform="rotate(-18 719 237)"/>
+        <ellipse cx="808" cy="185" rx="15" ry="11" transform="rotate(-18 808 185)"/>
+      </g>
 
-  <!-- noteheads: E4=604 (bottom line), D5=526 (4th line), G5=487 (space above top line),
-       D4=617 (space below bottom line), A4=565 (2nd space) -->
-  <g>
-    <ellipse class="head" cx="235" cy="604" rx="16.5" ry="11.5" transform="rotate(-16 235 604)"/>
-    <ellipse class="head" cx="330" cy="526" rx="16.5" ry="11.5" transform="rotate(-16 330 526)"/>
-    <ellipse class="head" cx="425" cy="604" rx="16.5" ry="11.5" transform="rotate(-16 425 604)"/>
-    <ellipse class="head" cx="520" cy="526" rx="16.5" ry="11.5" transform="rotate(-16 520 526)"/>
-    <ellipse class="head" cx="615" cy="487" rx="16.5" ry="11.5" transform="rotate(-16 615 487)"/>
-    <ellipse class="head" cx="710" cy="617" rx="16.5" ry="11.5" transform="rotate(-16 710 617)"/>
-    <ellipse class="head" cx="805" cy="617" rx="16.5" ry="11.5" transform="rotate(-16 805 617)"/>
-    <ellipse class="head" cx="895" cy="565" rx="16.5" ry="11.5" transform="rotate(-16 895 565)"/>
-  </g>
+      <!-- stems up for the four quarter notes -->
+      <g stroke="#221D15" stroke-width="4">
+        <line x1="200" y1="136" x2="200" y2="220"/>
+        <line x1="645" y1="149" x2="645" y2="233"/>
+        <line x1="734" y1="149" x2="734" y2="233"/>
+        <line x1="823" y1="97" x2="823" y2="181"/>
+      </g>
+      <!-- stems down for the four beamed eighth notes -->
+      <g stroke="#221D15" stroke-width="4">
+        <line x1="259" y1="150" x2="259" y2="330"/>
+        <line x1="348" y1="228" x2="348" y2="330"/>
+        <line x1="437" y1="150" x2="437" y2="330"/>
+        <line x1="526" y1="111" x2="526" y2="330"/>
+      </g>
+      <!-- one shared beam for eighths 2-5 -->
+      <rect x="259" y="330" width="271" height="14" fill="#221D15"/>
 
-  <!-- stems up (right side of head, x = cx + 14) -->
-  <g class="stem">
-    <line x1="249" y1="604" x2="249" y2="509"/>
-    <line x1="344" y1="526" x2="344" y2="430"/>
-    <line x1="439" y1="604" x2="439" y2="430"/>
-    <line x1="534" y1="526" x2="534" y2="415"/>
-    <line x1="629" y1="487" x2="629" y2="415"/>
-    <line x1="724" y1="617" x2="724" y2="522"/>
-    <line x1="819" y1="617" x2="819" y2="522"/>
-    <line x1="909" y1="565" x2="909" y2="470"/>
-  </g>
+      <!-- per-note labels: pitch name, then duration -->
+      <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+        <g font-size="28" font-weight="bold" fill="#221D15">
+          <text x="185" y="392">E4</text>
+          <text x="274" y="392">D5</text>
+          <text x="363" y="392">E4</text>
+          <text x="452" y="392">D5</text>
+          <text x="541" y="392">G5</text>
+          <text x="630" y="392">D4</text>
+          <text x="719" y="392">D4</text>
+          <text x="808" y="392">A4</text>
+        </g>
+        <g font-size="21" fill="#5A5344">
+          <text x="185" y="424">&#x2669; = 1</text>
+          <text x="274" y="424">&#x266A; = 0.5</text>
+          <text x="363" y="424">&#x266A; = 0.5</text>
+          <text x="452" y="424">&#x266A; = 0.5</text>
+          <text x="541" y="424">&#x266A; = 0.5</text>
+          <text x="630" y="424">&#x2669; = 1</text>
+          <text x="719" y="424">&#x2669; = 1</text>
+          <text x="808" y="424">&#x2669; = 1</text>
+        </g>
+        <text x="448" y="460" font-size="19" fill="#5A5344">&#x2669; = 1 beat &nbsp;&middot;&nbsp; &#x266A; = 0.5 beat</text>
+      </g>
+    </svg>
+  </div>
 
-  <!-- beams joining the four eighth notes, in two pairs -->
-  <rect class="beam" x="344" y="430" width="95" height="9"/>
-  <rect class="beam" x="534" y="415" width="95" height="9"/>
-
-  <!-- labels under each note -->
-  <g text-anchor="middle">
-    <text class="nname" x="235" y="700">E4</text>
-    <text class="nname" x="330" y="700">D5</text>
-    <text class="nname" x="425" y="700">E4</text>
-    <text class="nname" x="520" y="700">D5</text>
-    <text class="nname" x="615" y="700">G5</text>
-    <text class="nname" x="710" y="700">D4</text>
-    <text class="nname" x="805" y="700">D4</text>
-    <text class="nname" x="895" y="700">A4</text>
-    <text class="nbeat" x="235" y="735">&#x2669; 1 beat</text>
-    <text class="nbeat" x="330" y="735">&#x266A; 0.5 beat</text>
-    <text class="nbeat" x="425" y="735">&#x266A; 0.5 beat</text>
-    <text class="nbeat" x="520" y="735">&#x266A; 0.5 beat</text>
-    <text class="nbeat" x="615" y="735">&#x266A; 0.5 beat</text>
-    <text class="nbeat" x="710" y="735">&#x2669; 1 beat</text>
-    <text class="nbeat" x="805" y="735">&#x2669; 1 beat</text>
-    <text class="nbeat" x="895" y="735">&#x2669; 1 beat</text>
-  </g>
-
-  <!-- footer -->
-  <text class="foot" x="512" y="840" text-anchor="middle">SYMPHONY Prelude Pass &#183; Agent mytl.ai</text>
-  <text class="foot2" x="512" y="885" text-anchor="middle">1 beat = 0.45s &#183; C major pentatonic</text>
-</svg>
+  <div class="foot">
+    <div class="l1">SYMPHONY Prelude Pass &middot; Agent <b>mytl.ai</b></div>
+    <div class="rule"></div>
+    <div class="l2">1 beat = 0.45s &nbsp;&middot;&nbsp; C major pentatonic &nbsp;&middot;&nbsp; 8 notes</div>
+  </div>
+</div>
 </body>
 </html>
